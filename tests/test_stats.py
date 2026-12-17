@@ -41,10 +41,10 @@ class TestNormalizeUrl:
         assert normalize_url("example.com") == "https://example.com"
 
     def test_bare_ip_gets_https(self):
-        assert normalize_url("10.0.0.5") == "https://10.0.0.5"
+        assert normalize_url("192.0.2.5") == "https://192.0.2.5"
 
     def test_existing_scheme_preserved(self):
-        assert normalize_url("http://10.0.0.5") == "http://10.0.0.5"
+        assert normalize_url("http://192.0.2.5") == "http://192.0.2.5"
         assert normalize_url("https://example.com") == "https://example.com"
 
     def test_whitespace_trimmed(self):

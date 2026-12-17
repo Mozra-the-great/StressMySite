@@ -150,7 +150,7 @@ ruff check .                                                       # lint
   they are unrelated knobs and only the time one was ever in question.
 - `normalize_url` deliberately does not use `urlparse().scheme` to detect
   whether a scheme is present — `urlparse("localhost:8080")` misreads
-  `localhost` as the scheme, so the common homelab `host:port` case would
+  `localhost` as the scheme, so the common self-hosted `host:port` case would
   silently pass through without `https://`/`http://` and fail in aiohttp. It
   checks for a literal `scheme://` prefix via regex instead.
 - No env vars, no deployment — this is a local CLI script.
