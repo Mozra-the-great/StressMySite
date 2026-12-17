@@ -107,7 +107,7 @@ python stress_my_site.py break --url http://localhost:8080 \
 | `--rps` | Optional global rate limit (requests/second) across all workers |
 | `--timeout` | Per-request timeout in seconds (default: 10) |
 | `--method` | HTTP method (default: `GET`) |
-| `--insecure` | Disable TLS certificate verification (e.g. self-signed certs on a homelab target) |
+| `--insecure` | Disable TLS certificate verification (e.g. self-signed certs on a self-hosted target) |
 | `-y`, `--yes` | Skip the interactive authorization prompt |
 
 The ramp climbs across ~90% of `--duration`, leaving a tail at full
@@ -178,7 +178,7 @@ one, otherwise unbounded.
 **The time window is always bounded, the concurrency isn't (unless you ask
 it to be).** There's no `--duration` and no unbounded *time* option: the
 whole point is a fixed, operator-chosen window so you can run this against
-your own staging/homelab target and actively watch (in another terminal,
+your own staging/self-hosted target and actively watch (in another terminal,
 dashboard, alert channel, etc.) whether your defenses respond in time - not
 to keep a target down indefinitely. Concurrency, on the other hand, defaults
 to escalating as far as it needs to rather than stopping at a guessed

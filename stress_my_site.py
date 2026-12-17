@@ -108,7 +108,7 @@ def normalize_url(raw: str) -> str:
     Examples:
         "example.com"        -> "https://example.com"
         "localhost:8080"      -> "https://localhost:8080"
-        " http://10.0.0.5 "  -> "http://10.0.0.5"
+        " http://192.0.2.5 " -> "http://192.0.2.5"
         "https://example.com"-> "https://example.com"
 
     Note: `urlparse("localhost:8080")` misreads "localhost" as a URL scheme,
@@ -1173,7 +1173,7 @@ def build_config_from_args(args: argparse.Namespace) -> RunConfig:
 
     # Mirrors the --max-concurrency default notice: a flag that silently changes
     # the run's security posture for its whole duration should say so once, out
-    # loud. The realistic failure mode is an alias or script built for a homelab
+    # loud. The realistic failure mode is an alias or script built for a self-hosted
     # self-signed cert being reused later against a different target (#26).
     if args.insecure:
         print(
